@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+/*
+  Design tokens. The Tailwind theme below maps to these variables,
+  so a colour is only ever defined once.
+*/
+:root {
+  --page: #f6f5f1;
+  --surface: #ffffff;
+  --surface-2: #f0efea;
+  --ink: #0f1b2d;
+  --ink-2: #4a5568;
+  --ink-3: #7b8494;
+  --line: #e4e2dc;
+  --line-strong: #cfccc4;
+  --primary: #1e4e79;
+  --primary-hover: #173e61;
+  --primary-ink: #ffffff;
+  --accent: #b8801a;
+  --ring: #2b6cb0;
+
+  --good: #1f7a4a;
+  --warning: #9a6700;
+  --critical: #b42318;
+
+  --chart-1: #2b6cb0;
+  --chart-2: #b8801a;
+  --chart-3: #13a08c;
+  --chart-4: #c05621;
+  --chart-5: #6b5fb5;
+  --chart-6: #6f8a1f;
+
+  --shadow-card: 0 1px 2px rgba(15, 27, 45, 0.06);
+  color-scheme: light;
+}
+
+.dark {
+  --page: #0b1220;
+  --surface: #111a2b;
+  --surface-2: #18233a;
+  --ink: #e8ecf2;
+  --ink-2: #a3aec0;
+  --ink-3: #75819a;
+  --line: #22304a;
+  --line-strong: #34425e;
+  --primary: #6fa0d8;
+  --primary-hover: #8db5e3;
+  --primary-ink: #0b1220;
+  --accent: #c9932f;
+  --ring: #6fa0d8;
+
+  --good: #4cc38a;
+  --warning: #e0a93b;
+  --critical: #f06a5e;
+
+  --chart-1: #4f8fd6;
+  --chart-2: #c9932f;
+  --chart-3: #26b39b;
+  --chart-4: #dd7040;
+  --chart-5: #8f84dc;
+  --chart-6: #8aa63a;
+
+  --shadow-card: none;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-ink: var(--primary-ink);
+  --color-accent: var(--accent);
+  --color-ring: var(--ring);
+  --color-good: var(--good);
+  --color-warning: var(--warning);
+  --color-critical: var(--critical);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-card: 6px;
+  --radius-control: 4px;
+  --shadow-soft: var(--shadow-card);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    background: var(--page);
+  }
+
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+}
+
+@layer components {
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hairline {
+    border: 1px solid var(--line);
+  }
+}
