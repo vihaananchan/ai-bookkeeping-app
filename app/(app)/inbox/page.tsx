@@ -1,22 +1,12 @@
-import { redirect } from "next/navigation";
-import { signOut } from "@/app/(auth)/actions";
-import { Button } from "@/components/ui/button";
-import { createClient } from "@/lib/supabase/server";
+import type { Metadata } from "next";
 
-export default async function InboxPage() {
-  const supabase = await createClient();
-  const { data } = await supabase.auth.getUser();
-  if (!data.user) redirect("/login");
+export const metadata: Metadata = { title: "Inbox" };
 
+export default function InboxPage() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center gap-4 px-6">
+    <div className="flex flex-col gap-2">
       <h1 className="text-2xl font-semibold">Inbox</h1>
-      <p className="text-ink-2">Signed in as {data.user.email}.</p>
-      <form action={signOut}>
-        <Button variant="secondary" type="submit">
-          Log out
-        </Button>
-      </form>
-    </main>
+      <p className="text-ink-2">New receipts will appear here.</p>
+    </div>
   );
 }
