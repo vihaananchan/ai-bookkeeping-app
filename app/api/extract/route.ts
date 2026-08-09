@@ -50,6 +50,7 @@ export async function POST(request: Request) {
 
   const mime = expense.mime_type ?? blob.type;
   try {
+    const started = Date.now();
     const result = await readReceipt({ bytes: new Uint8Array(await blob.arrayBuffer()), mime });
     const row = extractionToRow(result.extraction);
 
@@ -67,6 +68,8 @@ export async function POST(request: Request) {
         ...row,
         status: "needs_review",
         raw_extraction: result.extraction,
+        read_ms: Date.now() - started,
+        read_model: result.model,
         error: null,
       })
       .eq("id", expense.id);
