@@ -3,6 +3,8 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { ExtractionError, readReceipt } from "@/lib/extract/read";
 import { extractionToItems, extractionToRow } from "@/lib/extract/map";
+import { evaluateExpense } from "@/lib/extract/evaluate";
+import { normaliseVendor } from "@/lib/vendors";
 
 // Reading a receipt can take several seconds.
 export const maxDuration = 60;
@@ -62,11 +64,25 @@ export async function POST(request: Request) {
     }));
     if (items.length) await supabase.from("expense_items").insert(items);
 
+    const evaluation = await evaluateExpense(supabase, {
+      id: expense.id,
+      workspaceId: expense.workspace_id,
+      vendor: row.vendor,
+      date: row.expense_date,
+      currency: row.currency,
+      totalPence: row.total_pence,
+      taxPence: row.tax_pence,
+      itemPence: items.map((i) => i.amount_pence),
+      raw: result.extraction,
+    });
+
     const { error } = await supabase
       .from("expenses")
       .update({
         ...row,
-        status: "needs_review",
+        vendor_normalised: normaliseVendor(row.vendor),
+        status: evaluation.status,
+        flags: evaluation.flags,
         raw_extraction: result.extraction,
         read_ms: Date.now() - started,
         read_model: result.model,

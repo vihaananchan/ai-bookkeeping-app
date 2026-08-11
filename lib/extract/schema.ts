@@ -73,3 +73,21 @@ export const extractionSchema = z.object({
 });
 
 export type Extraction = z.infer<typeof extractionSchema>;
+
+export const CATEGORY_LABELS: Record<Category, string> = {
+  stock: "Stock",
+  rent: "Rent",
+  utilities: "Utilities",
+  salaries: "Salaries",
+  transport: "Transport",
+  marketing: "Marketing",
+  supplies: "Supplies",
+  other: "Other",
+};
+
+export const PAYMENT_LABELS: Record<PaymentMethod, string> = {
+  card: "Card",
+  cash: "Cash",
+  bank_transfer: "Bank transfer",
+  other: "Other",
+};
