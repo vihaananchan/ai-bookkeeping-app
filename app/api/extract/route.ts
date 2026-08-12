@@ -4,6 +4,8 @@ import { createClient } from "@/lib/supabase/server";
 import { ExtractionError, readReceipt } from "@/lib/extract/read";
 import { extractionToItems, extractionToRow } from "@/lib/extract/map";
 import { evaluateExpense } from "@/lib/extract/evaluate";
+import { chooseCategory } from "@/lib/categories";
+import { findVendorRule } from "@/lib/vendor-rules";
 import { normaliseVendor } from "@/lib/vendors";
 
 // Reading a receipt can take several seconds.
@@ -54,7 +56,10 @@ export async function POST(request: Request) {
   try {
     const started = Date.now();
     const result = await readReceipt({ bytes: new Uint8Array(await blob.arrayBuffer()), mime });
-    const row = extractionToRow(result.extraction);
+    const extracted = extractionToRow(result.extraction);
+    const rule = await findVendorRule(supabase, expense.workspace_id, extracted.vendor);
+    const { category, source } = chooseCategory(extracted.category, rule);
+    const row = { ...extracted, category };
 
     await supabase.from("expense_items").delete().eq("expense_id", expense.id);
     const items = extractionToItems(result.extraction).map((item) => ({
@@ -81,6 +86,7 @@ export async function POST(request: Request) {
       .update({
         ...row,
         vendor_normalised: normaliseVendor(row.vendor),
+        category_source: source,
         status: evaluation.status,
         flags: evaluation.flags,
         raw_extraction: result.extraction,

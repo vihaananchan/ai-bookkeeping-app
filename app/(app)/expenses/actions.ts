@@ -7,6 +7,7 @@ import { evaluateExpense } from "@/lib/extract/evaluate";
 import { validIsoDate } from "@/lib/extract/map";
 import { CATEGORIES, PAYMENT_METHODS } from "@/lib/extract/schema";
 import { parsePence, toPence } from "@/lib/money";
+import { rememberVendorCategory } from "@/lib/vendor-rules";
 import { normaliseVendor } from "@/lib/vendors";
 import { getSession } from "@/lib/workspace";
 
@@ -148,6 +149,11 @@ export async function saveExpense(_prev: ReviewState, formData: FormData): Promi
     .eq("id", input.id);
   if (error) return { error: "Could not save. Try again." };
 
+  // A corrected category is remembered for this business.
+  if (categoryChanged && input.vendor) {
+    await rememberVendorCategory(supabase, current.workspace_id, input.vendor, input.category, input.id);
+  }
+
   revalidatePath("/inbox");
   revalidatePath("/expenses");
   if (confirming) redirect("/inbox");
@@ -171,4 +177,16 @@ export async function confirmMany(ids: string[]) {
   revalidatePath("/inbox");
   revalidatePath("/expenses");
   return { confirmed: data?.length ?? 0 };
+}
+
+export async function forgetVendor(id: string) {
+  const parsed = idSchema.safeParse(id);
+  if (!parsed.success) return { error: "Not found." };
+
+  const { supabase } = await getSession();
+  const { error } = await supabase.from("vendors").delete().eq("id", parsed.data);
+  if (error) return { error: "Could not remove it. Try again." };
+
+  revalidatePath("/settings");
+  return {};
 }

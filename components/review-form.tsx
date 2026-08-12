@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { BookmarkCheck } from "lucide-react";
 import { saveExpense, type ReviewState } from "@/app/(app)/expenses/actions";
 import { FlagList } from "@/components/flag-list";
 import { StatusBadge, type ExpenseStatus } from "@/components/status-badge";
@@ -94,7 +95,15 @@ export function ReviewForm({ expense, items }: { expense: ReviewExpense; items: 
         <Field label="Currency" htmlFor="currency">
           <Input id="currency" name="currency" defaultValue={expense.currency} maxLength={3} className="uppercase" />
         </Field>
-        <Field label="Category" htmlFor="category">
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <Label htmlFor="category">Category</Label>
+            {expense.category_source === "vendor_rule" && (
+              <span className="inline-flex items-center gap-1 text-xs text-ink-2">
+                <BookmarkCheck className="size-3.5" /> Remembered for this business
+              </span>
+            )}
+          </div>
           <Select id="category" name="category" defaultValue={expense.category}>
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>
@@ -102,7 +111,8 @@ export function ReviewForm({ expense, items }: { expense: ReviewExpense; items: 
               </option>
             ))}
           </Select>
-        </Field>
+          <p className="text-xs text-ink-2">If you change this, Docket uses it for this business from now on.</p>
+        </div>
         <div className="sm:col-span-2">
           <Field label="Notes" htmlFor="notes">
             <Input id="notes" name="notes" defaultValue={expense.notes ?? ""} maxLength={500} />

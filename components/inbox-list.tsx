@@ -9,13 +9,16 @@ import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import { formatGBP } from "@/lib/money";
 import type { ExpenseRow } from "@/lib/expenses";
+import { CATEGORY_LABELS, type Category } from "@/lib/extract/schema";
 
 type Row = ExpenseRow & { stale: boolean };
 
 function subtitle(row: Row): string {
   if (row.status === "failed") return row.error ?? "Could not read this receipt.";
   if (row.status === "processing" && row.stale) return "Reading took too long.";
-  return row.expense_date ?? "No date yet";
+  if (row.status === "processing") return "Reading the receipt";
+  const label = CATEGORY_LABELS[row.category as Category] ?? row.category;
+  return `${row.expense_date ?? "No date yet"} · ${label}`;
 }
 
 export function InboxList({ rows }: { rows: Row[] }) {
