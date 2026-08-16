@@ -1,4 +1,4 @@
-import { Inbox, ReceiptText, Settings } from "lucide-react";
+import { ChartColumn, Inbox, PoundSterling, ReceiptText, Settings } from "lucide-react";
 import { signOut } from "@/app/(auth)/actions";
 import { AppNav, type NavItem } from "@/components/app-nav";
 import { Logo } from "@/components/logo";
@@ -9,6 +9,8 @@ import { getSession } from "@/lib/workspace";
 const NAV: NavItem[] = [
   { href: "/inbox", label: "Inbox", icon: <Inbox /> },
   { href: "/expenses", label: "Expenses", icon: <ReceiptText /> },
+  { href: "/dashboard", label: "Dashboard", icon: <ChartColumn /> },
+  { href: "/sales", label: "Sales", icon: <PoundSterling /> },
   { href: "/settings", label: "Settings", icon: <Settings /> },
 ];
 
