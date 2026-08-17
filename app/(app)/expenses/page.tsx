@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, FileText } from "lucide-react";
+import { ExportForm } from "@/components/export-form";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { filtersToQuery, PAGE_SIZE, parseFilters } from "@/lib/expense-query";
 import { CATEGORIES, CATEGORY_LABELS, type Category } from "@/lib/extract/schema";
+import { todayInLondon } from "@/lib/extract/checks";
 import { formatGBP } from "@/lib/money";
 import { getSession } from "@/lib/workspace";
 
@@ -42,6 +44,8 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
         <h1 className="text-2xl font-semibold">Expenses</h1>
         <p className="mt-1 text-sm text-ink-2">Every confirmed receipt, newest first.</p>
       </div>
+
+      <ExportForm thisMonth={todayInLondon().slice(0, 7)} />
 
       <form method="get" className="grid gap-3 rounded-card border border-line bg-surface p-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_auto] lg:items-end">
         <div className="flex flex-col gap-1.5">
