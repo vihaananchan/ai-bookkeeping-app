@@ -14,7 +14,11 @@
     "test": "vitest run",
     "check": "npm run lint && npm run typecheck && npm test",
     "db:migrate": "tsx scripts/db-migrate.ts",
-    "test:isolation": "vitest run tests/isolation.test.ts"
+    "test:isolation": "vitest run tests/isolation.test.ts",
+    "eval:download": "tsx scripts/eval/download.ts",
+    "eval:run": "tsx --env-file=.env.local scripts/eval/run.ts",
+    "eval:score": "tsx scripts/eval/score.ts",
+    "eval:report": "tsx scripts/eval/report.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "0.115.0",
@@ -41,7 +45,9 @@
     "@types/react-dom": "19.2.4",
     "eslint": "9.39.5",
     "eslint-config-next": "16.2.11",
+    "hyparquet": "1.27.1",
     "postcss": "8.5.25",
+    "sharp": "0.35.3",
     "tailwindcss": "4.3.3",
     "tsx": "4.23.5",
     "typescript": "6.0.3",

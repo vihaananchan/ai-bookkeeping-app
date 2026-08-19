@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { parseAmountText } from "@/lib/money";
 
 export const CATEGORIES = ["stock", "rent", "utilities", "salaries", "transport", "marketing", "supplies", "other"] as const;
 export type Category = (typeof CATEGORIES)[number];
@@ -10,7 +11,8 @@ export const DOCUMENT_TYPES = ["receipt", "invoice", "other"] as const;
 
 const nullable = (type: "string" | "number") => ({ anyOf: [{ type }, { type: "null" }] });
 
-// What we ask the model to return. Amounts are plain decimals as printed, for example 12.5.
+// What we ask the model to return. Amounts are text, copied as printed, for example "12.50" or "45.500".
+// The code reads them (see parseAmountText), so the model never has to decide where the decimals are.
 export const extractionJsonSchema = {
   type: "object",
   additionalProperties: false,
@@ -40,20 +42,20 @@ export const extractionJsonSchema = {
         properties: {
           description: { type: "string" },
           quantity: nullable("number"),
-          amount: { type: "number" },
+          amount: { type: "string" },
         },
       },
     },
-    subtotal: nullable("number"),
-    tax: nullable("number"),
-    total: nullable("number"),
+    subtotal: nullable("string"),
+    tax: nullable("string"),
+    total: nullable("string"),
     payment_method: { anyOf: [{ type: "string", enum: [...PAYMENT_METHODS] }, { type: "null" }] },
     category: { type: "string", enum: [...CATEGORIES] },
   },
 } as const;
 
-// The model output is checked again here. The API schema is a guide, not a promise.
-export const extractionSchema = z.object({
+// The model reply is checked again here. The API schema is a guide, not a promise.
+export const replySchema = z.object({
   document_type: z.enum(["receipt", "invoice", "other"]),
   vendor: z.string().nullable(),
   date: z.string().nullable(),
@@ -62,17 +64,46 @@ export const extractionSchema = z.object({
     z.object({
       description: z.string(),
       quantity: z.number().nullable(),
-      amount: z.number(),
+      amount: z.string(),
     }),
   ),
-  subtotal: z.number().nullable(),
-  tax: z.number().nullable(),
-  total: z.number().nullable(),
+  subtotal: z.string().nullable(),
+  tax: z.string().nullable(),
+  total: z.string().nullable(),
   payment_method: z.enum(PAYMENT_METHODS).nullable(),
   category: z.enum(CATEGORIES),
 });
 
-export type Extraction = z.infer<typeof extractionSchema>;
+export type Reply = z.infer<typeof replySchema>;
+
+// What the rest of the app works with: the same fields, with amounts as numbers.
+export type Extraction = {
+  document_type: Reply["document_type"];
+  vendor: string | null;
+  date: string | null;
+  currency: string | null;
+  items: { description: string; quantity: number | null; amount: number }[];
+  subtotal: number | null;
+  tax: number | null;
+  total: number | null;
+  payment_method: Reply["payment_method"];
+  category: Category;
+};
+
+export function replyToExtraction(reply: Reply): Extraction {
+  const number = (text: string | null) => (text === null ? null : parseAmountText(text));
+  return {
+    ...reply,
+    // An item whose amount cannot be read is dropped. The checks then see the gap.
+    items: reply.items.flatMap((item) => {
+      const amount = parseAmountText(item.amount);
+      return amount === null ? [] : [{ ...item, amount }];
+    }),
+    subtotal: number(reply.subtotal),
+    tax: number(reply.tax),
+    total: number(reply.total),
+  };
+}
 
 export const CATEGORY_LABELS: Record<Category, string> = {
   stock: "Stock",

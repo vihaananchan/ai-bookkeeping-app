@@ -26,3 +26,25 @@ export function parsePence(input: string): number | null {
   if (!/^-?\d+(\.\d{1,2})?$/.test(cleaned)) return null;
   return toPence(Number(cleaned));
 }
+
+// Reads an amount as it is printed on a receipt, for example "12.50", "1,250.00" or "45.500".
+// A dot or comma followed by exactly three digits is a thousands mark. One or two digits make it a decimal.
+// Returns null when there is no usable number.
+export function parseAmountText(text: string): number | null {
+  const negative = /^\s*-|\(\s*[\d£$€]/.test(text);
+  const s = text.replace(/[^\d.,]/g, "");
+  if (!/\d/.test(s)) return null;
+
+  const last = Math.max(s.lastIndexOf("."), s.lastIndexOf(","));
+  let normal: string;
+  if (last < 0) {
+    normal = s;
+  } else {
+    const after = s.slice(last + 1);
+    const before = s.slice(0, last).replace(/[.,]/g, "");
+    normal = after.length === 3 ? before + after : `${before || "0"}.${after}`;
+  }
+  const value = Number(normal);
+  if (!Number.isFinite(value)) return null;
+  return negative ? -value : value;
+}

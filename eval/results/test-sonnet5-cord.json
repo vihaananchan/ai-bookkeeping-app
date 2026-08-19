@@ -1,0 +1,62 @@
+{
+  "label": "test-sonnet5-cord",
+  "dataset": "cord",
+  "split": "test",
+  "model": "claude-sonnet-5",
+  "prompt": "v4",
+  "promptSha256": "e7c64d9a7b72",
+  "mode": "batch",
+  "receipts": 100,
+  "unreadable": 0,
+  "fields": {
+    "total": {
+      "k": 94,
+      "n": 95,
+      "p": 0.9894736842105263,
+      "low": 0.9427599067633495,
+      "high": 0.9981394716360291
+    },
+    "subtotal": {
+      "k": 62,
+      "n": 64,
+      "p": 0.96875,
+      "low": 0.8930250611770575,
+      "high": 0.9913880422874833
+    },
+    "tax": {
+      "k": 40,
+      "n": 40,
+      "p": 1,
+      "low": 0.9123754607496077,
+      "high": 1
+    }
+  },
+  "items": {
+    "precision": 0.8507462686567164,
+    "recall": 0.946058091286307,
+    "f1": 0.8958742632612967,
+    "hit": 228,
+    "predicted": 268,
+    "truth": 241
+  },
+  "checks": {
+    "wrongTotals": {
+      "k": 1,
+      "n": 1,
+      "p": 1,
+      "low": 0.20654329147389294,
+      "high": 1
+    },
+    "correctTotalsFlagged": {
+      "k": 18,
+      "n": 94,
+      "p": 0.19148936170212766,
+      "low": 0.12470043241202647,
+      "high": 0.2825046827945932
+    }
+  },
+  "tokens": {
+    "input": 333169,
+    "output": 23349
+  }
+}

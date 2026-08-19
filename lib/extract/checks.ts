@@ -71,7 +71,8 @@ export function runChecks(input: CheckInput, ctx: CheckContext): Flag[] {
       }
     }
 
-    if (input.subtotalPence != null && tax !== null && !close(input.subtotalPence + tax, total)) {
+    // The printed subtotal may be before tax or may already include it, as on many shop receipts.
+    if (input.subtotalPence != null && tax !== null && !close(input.subtotalPence + tax, total) && !close(input.subtotalPence, total)) {
       add(
         "subtotal_tax_total",
         "error",

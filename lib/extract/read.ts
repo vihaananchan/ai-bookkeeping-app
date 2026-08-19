@@ -1,7 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { MessageCreateParamsNonStreaming } from "@anthropic-ai/sdk/resources/messages/messages";
 import { SYSTEM_PROMPT, USER_PROMPT } from "./prompt";
-import { extractionJsonSchema, extractionSchema, type Extraction } from "./schema";
+import { extractionJsonSchema, replySchema, replyToExtraction, type Extraction } from "./schema";
 
 // The model is a setting, so it can change without touching the code.
 export const DEFAULT_MODEL = "claude-haiku-4-5-20251001";
@@ -36,9 +36,9 @@ export function parseModelText(text: string): Extraction {
   } catch {
     throw new ExtractionError("The reply was not valid JSON.");
   }
-  const parsed = extractionSchema.safeParse(json);
+  const parsed = replySchema.safeParse(json);
   if (!parsed.success) throw new ExtractionError("The reply did not match the expected fields.");
-  return parsed.data;
+  return replyToExtraction(parsed.data);
 }
 
 export type ReadResult = {
