@@ -4,7 +4,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import type { Summary } from "./score";
 
-// US dollars per million tokens, from the Claude pricing page (checked 19 August 2026).
+// US dollars per million tokens, from the Claude pricing page (checked 20 August 2026).
 // Batch requests cost half the normal price.
 const PRICES: Record<string, { in: number; out: number }> = {
   "claude-haiku-4-5-20251001": { in: 1, out: 5 },
