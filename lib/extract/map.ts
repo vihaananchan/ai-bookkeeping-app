@@ -13,7 +13,7 @@ function penceOrNull(amount: number | null): number | null {
   return amount === null || !Number.isFinite(amount) ? null : toPence(amount);
 }
 
-// Converts what the model returned into the columns we store.
+// Converts what the model returned into the columns that are stored.
 export function extractionToRow(e: Extraction) {
   const total = penceOrNull(e.total);
   const tax = penceOrNull(e.tax);

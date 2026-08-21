@@ -43,7 +43,8 @@ export async function updateSession(request: NextRequest) {
     return redirect;
   }
 
-  if (signedIn && (pathname === "/login" || pathname === "/signup")) {
+  // A signed-in visitor skips the login pages. An error in the address means they were sent here on purpose, so they stay.
+  if (signedIn && (pathname === "/login" || pathname === "/signup") && !request.nextUrl.searchParams.has("error")) {
     const url = request.nextUrl.clone();
     url.pathname = "/inbox";
     url.search = "";

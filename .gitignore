@@ -15,3 +15,7 @@ next-env.d.ts
 # accuracy test downloads and raw model output
 eval/data/
 eval/raw/
+
+# Only the isolation test is kept in git
+tests/*
+!tests/isolation.test.ts

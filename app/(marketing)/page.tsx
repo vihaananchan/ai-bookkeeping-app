@@ -110,7 +110,7 @@ export default function Home() {
           <div className="flex flex-col gap-4">
             <h2 className="text-2xl font-semibold">How accurate is it?</h2>
             <p className="text-ink-2">
-              We tested it on {haiku.receipts} receipts from the public SROIE collection that it had never seen. It read the total correctly{" "}
+              Docket was tested on {haiku.receipts} receipts from the public SROIE collection that it had never seen. It read the total correctly{" "}
               <strong className="num font-medium text-ink">{percent(haiku.fields.total.p)}</strong> of the time and the date{" "}
               <strong className="num font-medium text-ink">{percent(haiku.fields.date.p)}</strong>. On {haikuCord.receipts} receipts from the CORD
               collection it read the total correctly <strong className="num font-medium text-ink">{percent(haikuCord.fields.total.p)}</strong> of the

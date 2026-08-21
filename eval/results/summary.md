@@ -61,3 +61,12 @@ Token counts come from the runs. Prices are the published per million token pric
 | claude-haiku-4-5-20251001 | $2.81 |
 | claude-sonnet-5 | $2.23 |
 | Total | $5.04 |
+
+The four test runs on their own:
+
+| Run | Cost (USD) |
+|---|---|
+| test-haiku-sroie | $0.64 |
+| test-haiku-cord | $0.17 |
+| test-sonnet5-sroie | $1.78 |
+| test-sonnet5-cord | $0.45 |

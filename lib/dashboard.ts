@@ -18,11 +18,19 @@ export function monthStart(month: string): string {
   return `${month}-01`;
 }
 
+const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
 export function monthLabel(month: string, style: "long" | "short" = "long"): string {
   const [y, m] = month.split("-").map(Number);
-  return new Intl.DateTimeFormat("en-GB", { month: style, year: style === "long" ? "numeric" : undefined, timeZone: "UTC" }).format(
-    new Date(Date.UTC(y, m - 1, 1)),
-  );
+  if (style === "short") return SHORT_MONTHS[m - 1];
+  return new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, 1)));
+}
+
+// "2026-08-21" becomes "5 Dec 2026".
+export function formatDate(iso: string | null | undefined): string {
+  if (!iso) return "";
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${SHORT_MONTHS[m - 1]} ${y}`;
 }
 
 export type CategoryRow = { month: string; category: Category; total_pence: number; tax_pence: number; receipts: number };

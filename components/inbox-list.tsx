@@ -7,6 +7,7 @@ import { CheckCheck, RotateCw, Trash2 } from "lucide-react";
 import { confirmMany, deleteExpense } from "@/app/(app)/expenses/actions";
 import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
+import { formatDate } from "@/lib/dashboard";
 import { formatGBP } from "@/lib/money";
 import type { ExpenseRow } from "@/lib/expenses";
 import { CATEGORY_LABELS, type Category } from "@/lib/extract/schema";
@@ -18,7 +19,7 @@ function subtitle(row: Row): string {
   if (row.status === "processing" && row.stale) return "Reading took too long.";
   if (row.status === "processing") return "Reading the receipt";
   const label = CATEGORY_LABELS[row.category as Category] ?? row.category;
-  return `${row.expense_date ?? "No date yet"} · ${label}`;
+  return `${row.expense_date ? formatDate(row.expense_date) : "No date yet"} · ${label}`;
 }
 
 export function InboxList({ rows }: { rows: Row[] }) {
@@ -116,7 +117,9 @@ export function InboxList({ rows }: { rows: Row[] }) {
                 <p className="truncate text-sm text-ink-2">{subtitle(row)}</p>
               </div>
               <span className="num w-24 text-right text-sm">{formatGBP(row.total_pence)}</span>
-              <StatusBadge status={status} />
+              <div className="w-32">
+                <StatusBadge status={status} />
+              </div>
               <div className="flex gap-1">
                 {status === "failed" && (
                   <Button variant="ghost" size="sm" onClick={() => retry(row.id)} disabled={retrying === row.id}>

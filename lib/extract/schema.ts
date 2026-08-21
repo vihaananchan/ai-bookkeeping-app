@@ -11,7 +11,7 @@ export const DOCUMENT_TYPES = ["receipt", "invoice", "other"] as const;
 
 const nullable = (type: "string" | "number") => ({ anyOf: [{ type }, { type: "null" }] });
 
-// What we ask the model to return. Amounts are text, copied as printed, for example "12.50" or "45.500".
+// What the model is asked to return. Amounts are text, copied as printed, for example "12.50" or "45.500".
 // The code reads them (see parseAmountText), so the model never has to decide where the decimals are.
 export const extractionJsonSchema = {
   type: "object",

@@ -4,7 +4,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import type { Summary } from "./score";
 
-// US dollars per million tokens, from the Claude pricing page (checked 20 August 2026).
+// US dollars per million tokens, from the Claude pricing page (checked 21 August 2026).
 // Batch requests cost half the normal price.
 const PRICES: Record<string, { in: number; out: number }> = {
   "claude-haiku-4-5-20251001": { in: 1, out: 5 },
@@ -125,6 +125,11 @@ if (scored.length) {
     "|---|---|",
     ...byModel.map(([m, c]) => `| ${m} | $${c.toFixed(2)} |`),
     `| Total | $${total.toFixed(2)} |`,
+    "",
+    "The four test runs on their own:\n",
+    "| Run | Cost (USD) |",
+    "|---|---|",
+    ...scored.filter((s) => s.split === "test").map((s) => `| ${s.label} | $${cost(s).toFixed(2)} |`),
     "",
   );
 }

@@ -18,7 +18,9 @@
     "eval:download": "tsx scripts/eval/download.ts",
     "eval:run": "tsx --env-file=.env.local scripts/eval/run.ts",
     "eval:score": "tsx scripts/eval/score.ts",
-    "eval:report": "tsx scripts/eval/report.ts"
+    "eval:report": "tsx scripts/eval/report.ts",
+    "seed": "tsx --env-file=.env.local scripts/seed.ts",
+    "measure": "tsx --env-file=.env.local scripts/measure.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "0.115.0",

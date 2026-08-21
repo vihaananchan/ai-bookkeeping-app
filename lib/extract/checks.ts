@@ -26,7 +26,7 @@ export type CheckContext = {
 
 export const DEFAULT_CONTEXT = { expectedCurrency: "GBP", vatRates: UK_VAT_RATES } as const;
 
-// Items may differ from the total by this much before we flag it. Five pence.
+// Items may differ from the total by this much before it is flagged. Five pence.
 export const SUM_TOLERANCE_PENCE = 5;
 
 const close = (a: number, b: number) => Math.abs(a - b) <= SUM_TOLERANCE_PENCE;

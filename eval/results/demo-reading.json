@@ -1,0 +1,84 @@
+{
+  "model": "claude-haiku-4-5-20251001",
+  "receipts": 97,
+  "note": "Made-up UK receipts and invoices drawn by scripts/seed/render.ts. Not photographs. Read one at a time.",
+  "fields": {
+    "vendor": {
+      "k": 93,
+      "n": 97,
+      "p": 0.9587628865979382,
+      "low": 0.8987232470071496,
+      "high": 0.983849024753711
+    },
+    "date": {
+      "k": 97,
+      "n": 97,
+      "p": 1,
+      "low": 0.9619046107955446,
+      "high": 0.9999999999999999
+    },
+    "total": {
+      "k": 97,
+      "n": 97,
+      "p": 1,
+      "low": 0.9619046107955446,
+      "high": 0.9999999999999999
+    },
+    "tax": {
+      "k": 97,
+      "n": 97,
+      "p": 1,
+      "low": 0.9619046107955446,
+      "high": 0.9999999999999999
+    },
+    "items": {
+      "k": 97,
+      "n": 97,
+      "p": 1,
+      "low": 0.9619046107955446,
+      "high": 0.9999999999999999
+    },
+    "category": {
+      "k": 94,
+      "n": 97,
+      "p": 0.9690721649484536,
+      "low": 0.9129785098835845,
+      "high": 0.989426846635947
+    },
+    "payment": {
+      "k": 97,
+      "n": 97,
+      "p": 1,
+      "low": 0.9619046107955446,
+      "high": 0.9999999999999999
+    }
+  },
+  "checks": {
+    "plantedTotalProblemsCaught": {
+      "k": 2,
+      "n": 2,
+      "p": 1,
+      "low": 0.34237195288961925,
+      "high": 1
+    },
+    "correctReceiptsFlaggedAsError": {
+      "k": 0,
+      "n": 95,
+      "p": 0,
+      "low": 0,
+      "high": 0.038866226366226365
+    }
+  },
+  "seconds": {
+    "median": 2.175,
+    "mean": 2.1875876288659795,
+    "p90": 2.849,
+    "fastest": 1.405,
+    "slowest": 3.45,
+    "firstReceipt": 2.73
+  },
+  "tokens": {
+    "input": 251464,
+    "output": 12126
+  }
+}

@@ -28,22 +28,20 @@ function Stat({ label, value, note }: { label: string; value: React.ReactNode; n
 function Change({ pence, percent }: { pence: number; percent: number | null }) {
   if (pence === 0) {
     return (
-      <span className="inline-flex items-center gap-1">
-        <Minus className="size-4" /> No change on last month
+      <span className="flex items-start gap-1.5">
+        <Minus className="mt-0.5 size-4 shrink-0" /> No change on last month
       </span>
     );
   }
   const up = pence > 0;
   const Icon = up ? ArrowUpRight : ArrowDownRight;
+  const amount = `${up ? "+" : "-"}${formatGBP(Math.abs(pence))}${percent !== null ? ` (${up ? "+" : "-"}${Math.abs(percent).toFixed(0)}%)` : ""}`;
   return (
-    <span className="inline-flex items-center gap-1">
-      <Icon className="size-4" style={{ color: up ? "var(--chart-4)" : "var(--chart-1)" }} />
-      <span className="num text-ink">
-        {up ? "+" : "-"}
-        {formatGBP(Math.abs(pence))}
-        {percent !== null && ` (${up ? "+" : "-"}${Math.abs(percent).toFixed(0)}%)`}
-      </span>{" "}
-      on last month
+    <span className="flex items-start gap-1.5">
+      <Icon className="mt-0.5 size-4 shrink-0" style={{ color: up ? "var(--chart-4)" : "var(--chart-1)" }} />
+      <span>
+        <span className="num text-ink">{amount}</span> on last month
+      </span>
     </span>
   );
 }
@@ -169,7 +167,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                 <tbody className="divide-y divide-line">
                   {vendors.map((v) => (
                     <tr key={v.vendor_normalised || v.vendor}>
-                      <td className="max-w-0 truncate py-2.5 pr-3">{v.vendor ?? "Unnamed"}</td>
+                      <td className="py-2.5 pr-3">{v.vendor ?? "Unnamed"}</td>
                       <td className="num whitespace-nowrap py-2.5 pr-3 text-right text-ink-2">
                         {v.receipts} {v.receipts === 1 ? "receipt" : "receipts"}
                       </td>

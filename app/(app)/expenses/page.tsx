@@ -6,6 +6,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import { formatDate } from "@/lib/dashboard";
 import { filtersToQuery, PAGE_SIZE, parseFilters } from "@/lib/expense-query";
 import { CATEGORIES, CATEGORY_LABELS, type Category } from "@/lib/extract/schema";
 import { todayInLondon } from "@/lib/extract/checks";
@@ -103,7 +104,7 @@ export default async function ExpensesPage({ searchParams }: { searchParams: Pro
             <tbody className="divide-y divide-line">
               {rows.map((row) => (
                 <tr key={row.id} className="hover:bg-surface-2">
-                  <td className="num whitespace-nowrap px-4 py-3 text-ink-2">{row.expense_date}</td>
+                  <td className="num whitespace-nowrap px-4 py-3 text-ink-2">{formatDate(row.expense_date)}</td>
                   <td className="max-w-0 px-4 py-3">
                     <Link href={`/expenses/${row.id}`} className="block truncate font-medium hover:underline">
                       {row.vendor ?? "Unnamed"}
