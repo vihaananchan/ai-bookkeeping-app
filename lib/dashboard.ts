@@ -26,7 +26,7 @@ export function monthLabel(month: string, style: "long" | "short" = "long"): str
   return new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, 1)));
 }
 
-// "2026-08-21" becomes "5 Dec 2026".
+// "2026-08-05" becomes "5 Aug 2026".
 export function formatDate(iso: string | null | undefined): string {
   if (!iso) return "";
   const [y, m, d] = iso.split("-").map(Number);
