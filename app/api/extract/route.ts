@@ -14,8 +14,9 @@ export const maxDuration = 60;
 const bodySchema = z.object({ expenseId: z.uuid() });
 
 const MAX_BYTES = 10 * 1024 * 1024;
-// A workspace can add this many receipts in 24 hours. It stops a runaway upload from running up the bill.
+// A workspace can add this many receipts in 24 hours. This limits how much reading one workspace can cause.
 const DAILY_LIMIT = 300;
+const STALE_AFTER_MS = 3 * 60 * 1000;
 
 export async function POST(request: Request) {
   const body = bodySchema.safeParse(await request.json().catch(() => null));
@@ -26,15 +27,23 @@ export async function POST(request: Request) {
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return NextResponse.json({ error: "Not signed in." }, { status: 401 });
 
-  const { data: expense } = await supabase
+  // Claim the receipt in one conditional update. Only one request can win, so a double click or a
+  // second tab cannot start a second read. A read that has run for over 3 minutes counts as lost and may be retried.
+  const staleBefore = new Date(Date.now() - STALE_AFTER_MS).toISOString();
+  const { data: claimed } = await supabase
     .from("expenses")
-    .select("id, workspace_id, status, file_path, mime_type")
+    .update({ status: "processing", error: null, read_started_at: new Date().toISOString() })
     .eq("id", body.data.expenseId)
+    .or(`status.eq.failed,and(status.eq.processing,read_started_at.is.null),and(status.eq.processing,read_started_at.lt.${staleBefore})`)
+    .select("id, workspace_id, file_path, mime_type")
     .maybeSingle();
-  if (!expense) return NextResponse.json({ error: "Not found." }, { status: 404 });
-  if (expense.status !== "processing" && expense.status !== "failed") {
-    return NextResponse.json({ error: "Already read." }, { status: 409 });
+
+  if (!claimed) {
+    const { data: exists } = await supabase.from("expenses").select("id").eq("id", body.data.expenseId).maybeSingle();
+    if (!exists) return NextResponse.json({ error: "Not found." }, { status: 404 });
+    return NextResponse.json({ error: "This receipt is already being read or has been read." }, { status: 409 });
   }
+  const expense = claimed;
 
   const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
   const { count } = await supabase
@@ -45,8 +54,6 @@ export async function POST(request: Request) {
   if ((count ?? 0) > DAILY_LIMIT) {
     return fail(supabase, expense.id, "Daily limit reached. Try again tomorrow.", 429);
   }
-
-  await supabase.from("expenses").update({ status: "processing", error: null }).eq("id", expense.id);
 
   const { data: blob, error: downloadError } = await supabase.storage.from("receipts").download(expense.file_path);
   if (downloadError || !blob) return fail(supabase, expense.id, "Could not open the uploaded file.", 500);

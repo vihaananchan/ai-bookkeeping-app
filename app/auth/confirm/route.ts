@@ -8,8 +8,9 @@ export async function GET(request: NextRequest) {
   const tokenHash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
   const next = searchParams.get("next") ?? "/inbox";
-  // Only allow paths on this site.
-  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/inbox";
+  // Resolve against this site and keep the result only if it stays on the same origin.
+  const target = new URL(next, request.url);
+  const safeNext = target.origin === request.nextUrl.origin ? `${target.pathname}${target.search}` : "/inbox";
 
   if (tokenHash && type) {
     const supabase = await createClient();

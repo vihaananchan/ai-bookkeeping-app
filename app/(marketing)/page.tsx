@@ -21,7 +21,7 @@ const percent = (p: number) => `${(p * 100).toFixed(0)}%`;
 
 const steps = [
   { icon: Camera, title: "Take a photo", text: "Snap a receipt or invoice on your phone, or drop in a PDF. Add as many as you like at once." },
-  { icon: ListChecks, title: "Check what it read", text: "Docket pulls out the business, date, items, VAT and total, and picks a category. Anything odd is marked for you." },
+  { icon: ListChecks, title: "Check what it read", text: "Docket pulls out the business, date, items, VAT and total, and suggests a category. Anything odd is marked for you." },
   { icon: Download, title: "Send it to your accountant", text: "Download any month as Excel or CSV. The dashboard shows spending, VAT and profit as you go." },
 ];
 
@@ -39,8 +39,8 @@ export default function Home() {
         <div className="flex flex-col gap-6">
           <h1 className="text-3xl font-semibold sm:text-4xl">Receipts in. Tidy books out.</h1>
           <p className="text-lg text-ink-2">
-            Photograph a receipt. Docket reads it, checks the sums and the VAT, and files it under the right category. You look it over and
-            confirm. Month end stops being a shoebox.
+            Photograph a receipt. Docket reads it, checks the sums and the VAT, and suggests a category. You look it over and
+            confirm.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/signup" className={buttonVariants({ size: "lg" })}>
@@ -110,14 +110,14 @@ export default function Home() {
           <div className="flex flex-col gap-4">
             <h2 className="text-2xl font-semibold">How accurate is it?</h2>
             <p className="text-ink-2">
-              Docket was tested on {haiku.receipts} receipts from the public SROIE collection that it had never seen. It read the total correctly{" "}
+              Docket was tested on {haiku.receipts} receipts from the public SROIE collection that were not used for tuning. It read the total correctly{" "}
               <strong className="num font-medium text-ink">{percent(haiku.fields.total.p)}</strong> of the time and the date{" "}
               <strong className="num font-medium text-ink">{percent(haiku.fields.date.p)}</strong>. On {haikuCord.receipts} receipts from the CORD
               collection it read the total correctly <strong className="num font-medium text-ink">{percent(haikuCord.fields.total.p)}</strong> of the
               time.
             </p>
             <p className="text-sm text-ink-2">
-              These test receipts are from Malaysia and Indonesia, not the UK, so treat the numbers as a guide. The full method and every figure is
+              These test receipts are from Malaysia and Indonesia, not the UK, so treat the numbers as a guide. Categories were only checked on made-up UK receipts. The full method and every figure is
               in the project README. It is still worth a look at the review screen.
             </p>
           </div>

@@ -108,7 +108,7 @@ export function InboxList({ rows }: { rows: Row[] }) {
               />
               <div className="min-w-0 flex-1 basis-48">
                 {readable ? (
-                  <Link href={`/expenses/${row.id}`} className="block truncate font-medium hover:underline">
+                  <Link href={`/inbox/${row.id}`} className="block truncate font-medium hover:underline">
                     {name}
                   </Link>
                 ) : (

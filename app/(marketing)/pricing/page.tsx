@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const included = [
-  "Unlimited receipt and invoice photos and PDFs",
+  "Up to 300 receipts a day, as photos or PDFs",
   "Reads the business, date, items, VAT and total",
   "Checks the sums, the VAT rate and the date",
   "Eight categories, remembered for each business",
@@ -38,7 +38,7 @@ const questions = [
   },
   {
     q: "Which receipts work best?",
-    a: "A clear photo with all four edges in view and good light. Printed receipts and PDF invoices work well. Handwritten notes do not.",
+    a: "A clear photo with all four edges in view and good light gives the reader the best chance.",
   },
 ];
 

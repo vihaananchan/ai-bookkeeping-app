@@ -195,7 +195,7 @@ The downloads go to `eval/data`, which git ignores. A finished run is not repeat
 - Keys and passwords are read from environment variables. `.env*` is ignored by git, apart from `.env.example`.
 - To read a receipt, the app sends the image to the Anthropic API. Anyone using Docket with real receipts should check Anthropic's current data terms first.
 - Receipt files are private, kept per workspace, and shown through links that expire after ten minutes.
-- Each workspace can add 300 receipts in 24 hours, so a runaway upload cannot run up the API bill.
+- Each workspace can add 300 receipts in 24 hours. This limits how much reading one workspace can cause, but it is not a spending cap.
 - Exports guard against spreadsheet formula injection. A supplier name that starts with `=`, `+`, `-` or `@` is written as plain text in the CSV.
 - The site sends headers that stop content sniffing and framing, and limit the referrer. No Content Security Policy was added.
 
