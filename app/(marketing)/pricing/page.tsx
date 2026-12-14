@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { START } from "@/lib/utils";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const metadata: Metadata = {
@@ -73,8 +74,8 @@ export default function PricingPage() {
             ))}
           </ul>
           <div>
-            <Link href="/signup" className={buttonVariants({ size: "lg" })}>
-              Start free
+            <Link href={START.href} className={buttonVariants({ size: "lg" })}>
+              {START.label}
             </Link>
           </div>
         </CardContent>

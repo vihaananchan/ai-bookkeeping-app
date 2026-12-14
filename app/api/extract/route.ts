@@ -7,6 +7,7 @@ import { evaluateExpense } from "@/lib/extract/evaluate";
 import { chooseCategory } from "@/lib/categories";
 import { findVendorRule } from "@/lib/vendor-rules";
 import { normaliseVendor } from "@/lib/vendors";
+import { DEMO } from "@/lib/utils";
 
 // Reading a receipt can take several seconds.
 export const maxDuration = 60;
@@ -19,6 +20,9 @@ const DAILY_LIMIT = 300;
 const STALE_AFTER_MS = 3 * 60 * 1000;
 
 export async function POST(request: Request) {
+  // The demo makes no AI calls.
+  if (DEMO) return NextResponse.json({ error: "Receipt reading is off in the demo." }, { status: 403 });
+
   const body = bodySchema.safeParse(await request.json().catch(() => null));
   if (!body.success) return NextResponse.json({ error: "Send an expenseId." }, { status: 400 });
 

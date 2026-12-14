@@ -2,7 +2,7 @@
 
 Docket is a web app for small businesses that keep their own books. You photograph a receipt or drop in a PDF. Docket reads it with a vision model, checks the sums, the VAT and the date, suggests one of eight categories, and puts it in an inbox. You look it over and confirm it. Confirmed expenses feed a dashboard with spending, VAT and monthly profit, and any month can be downloaded as Excel or CSV for an accountant.
 
-This is a student project. It is not deployed, it has no real users, and nobody is charged for anything. Every business, supplier and receipt in the demo is made up. Docket is a helper, not an accountant.
+This is a student project. A read-only demo with made-up data runs at https://docket.vihaananchan.com. Uploads and sign-ups are off there, so it makes no AI calls. There are still no real users and no payments. Every business, supplier and receipt in the demo is made up. Docket is a helper, not an accountant.
 
 The accuracy numbers below come from runs on public test receipts and on made-up UK receipts. They are not from real customers. The raw results are in `eval/results`.
 
@@ -148,6 +148,8 @@ npm run dev
 
 `.env.local` needs the project URL and publishable key, the secret key (scripts and tests only), an Anthropic API key, and for `db:migrate` the project reference and a Supabase access token. `.env.example` lists every name. Nothing secret is committed.
 
+Set `NEXT_PUBLIC_DEMO_MODE=true` to build the read-only demo (uploads and sign-ups off, and the seed locks the two demo workspaces). Its login buttons read `NEXT_PUBLIC_DEMO_BAKERY_EMAIL`, `NEXT_PUBLIC_DEMO_JOINERY_EMAIL` and `NEXT_PUBLIC_DEMO_PASSWORD`.
+
 Supabase settings used for local work: minimum password length 8, and "Confirm email" switched off so a sign-up gives a session straight away. If you leave confirmation on, change the "Confirm signup" email template so its link points to `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email`. The app has only been tested with confirmation off.
 
 Checks and tests:
@@ -201,7 +203,7 @@ The downloads go to `eval/data`, which git ignores. A finished run is not repeat
 
 ## Limits
 
-- Not deployed. The interface was checked by hand in a headless browser against a local production build, but there are no automated browser tests. The pages are also covered by type checks, a production build, and server side checks against the real database.
+- A read-only demo with made-up data runs at https://docket.vihaananchan.com. Uploads and sign-ups are off there, so it makes no AI calls. There are still no real users and no payments. The interface was checked by hand in a headless browser against a local production build, but there are no automated browser tests. The pages are also covered by type checks, a production build, and server side checks against the real database.
 - No real users, no timed trial, no payments and no emails to customers.
 - One person per workspace. There are no invitations.
 - Pounds only. A receipt in another currency can be read but cannot be confirmed until the owner enters it in pounds.

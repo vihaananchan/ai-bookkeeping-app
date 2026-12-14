@@ -223,6 +223,49 @@ describe.skipIf(!configured)("workspace isolation", () => {
     await b.client.storage.from("receipts").remove([path]);
   });
 
+  it("keeps a demo workspace read-only for its own member", async () => {
+    const demo = await makePerson("demo");
+    const id = randomUUID();
+    const path = `${demo.workspaceId}/${id}.pdf`;
+    try {
+      // Set up as admin, because the member cannot write here.
+      await admin.from("workspaces").update({ is_demo: true }).eq("id", demo.workspaceId);
+      await admin.storage.from("receipts").upload(path, PDF, { contentType: "application/pdf" });
+      const seeded = await admin
+        .from("expenses")
+        .insert({ id, workspace_id: demo.workspaceId, created_by: demo.id, status: "confirmed", vendor: "Demo Supplier", total_pence: 100, expense_date: "2026-07-14", file_path: path });
+      expect(seeded.error).toBeNull();
+
+      const read = await demo.client.from("expenses").select("id");
+      expect(read.data).toHaveLength(1);
+
+      const insert = await demo.client.from("expenses").insert({ workspace_id: demo.workspaceId, file_path: `${demo.workspaceId}/${randomUUID()}.pdf` });
+      expect(insert.error?.code).toBe("42501");
+
+      const update = await demo.client.from("expenses").update({ vendor: "Changed" }).eq("id", id).select();
+      expect(update.data).toEqual([]);
+      const rename = await demo.client.from("workspaces").update({ is_demo: false }).eq("id", demo.workspaceId).select();
+      expect(rename.error).not.toBeNull();
+
+      const remove = await demo.client.from("expenses").delete().eq("id", id).select();
+      expect(remove.data).toEqual([]);
+
+      const upload = await demo.client.storage.from("receipts").upload(`${demo.workspaceId}/${randomUUID()}.pdf`, PDF, { contentType: "application/pdf" });
+      expect(upload.error).not.toBeNull();
+      await demo.client.storage.from("receipts").remove([path]);
+
+      const after = await admin.from("expenses").select("vendor").eq("id", id).single();
+      expect(after.data?.vendor).toBe("Demo Supplier");
+      const file = await admin.storage.from("receipts").download(path);
+      expect(file.error).toBeNull();
+      const ws = await admin.from("workspaces").select("is_demo").eq("id", demo.workspaceId).single();
+      expect(ws.data?.is_demo).toBe(true);
+    } finally {
+      await admin.storage.from("receipts").remove([path]);
+      await admin.auth.admin.deleteUser(demo.id);
+    }
+  });
+
   it("gives a signed-out visitor nothing", async () => {
     const visitor = createClient(url!, publishableKey!, noSession);
 

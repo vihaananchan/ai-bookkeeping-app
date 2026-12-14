@@ -4,6 +4,7 @@ import { AppNav, type NavItem } from "@/components/app-nav";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
+import { DEMO } from "@/lib/utils";
 import { getSession } from "@/lib/workspace";
 
 const NAV: NavItem[] = [
@@ -19,6 +20,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="min-h-screen pb-20 md:pb-0">
+      {DEMO && (
+        <p className="bg-surface-2 px-4 py-1.5 text-center text-xs text-ink-2">Demo with made-up data. Nothing you do here is saved.</p>
+      )}
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4">
           <Logo href="/inbox" />

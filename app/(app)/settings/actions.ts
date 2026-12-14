@@ -19,8 +19,8 @@ export async function saveSettings(_prev: SettingsState, formData: FormData): Pr
   if (!parsed.success) return { error: parsed.error.issues[0].message };
 
   const { supabase, workspace } = await getSession();
-  const { error } = await supabase.from("workspaces").update(parsed.data).eq("id", workspace.id);
-  if (error) return { error: "Could not save. Try again." };
+  const { data, error } = await supabase.from("workspaces").update(parsed.data).eq("id", workspace.id).select("id");
+  if (error || !data?.length) return { error: "Could not save. Try again." };
 
   revalidatePath("/", "layout");
   return { saved: true };

@@ -6,7 +6,7 @@ import { Camera, FileUp, Loader, TriangleAlert, CircleCheck } from "lucide-react
 import { createClient } from "@/lib/supabase/client";
 import { PrepareError, prepareFile } from "@/lib/client/prepare-file";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { cn, DEMO } from "@/lib/utils";
 
 type Item = { key: string; name: string; state: "preparing" | "uploading" | "reading" | "done" | "error"; message?: string };
 
@@ -89,6 +89,10 @@ export function UploadPanel({ workspaceId }: { workspaceId: string }) {
     },
     [handleOne],
   );
+
+  if (DEMO) {
+    return <p className="rounded-card border border-line bg-surface px-6 py-8 text-center text-sm text-ink-2">Uploads are off in the demo.</p>;
+  }
 
   const busy = items.some((i) => i.state === "preparing" || i.state === "uploading" || i.state === "reading");
 

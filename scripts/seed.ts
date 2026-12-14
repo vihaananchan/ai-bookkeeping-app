@@ -61,7 +61,12 @@ async function seedBusiness(admin: SupabaseClient, business: BusinessDef, passwo
   const { data: ws, error: wsError } = await admin.from("workspaces").select("id").eq("created_by", created.data.user.id).single();
   if (wsError) throw wsError;
   const workspaceId = ws.id as string;
-  await admin.from("workspaces").update({ vat_registered: business.key === "joinery" }).eq("id", workspaceId);
+  // With NEXT_PUBLIC_DEMO_MODE=true the workspaces are locked: the app cannot change them, only this script can.
+  const demo = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
+  await admin
+    .from("workspaces")
+    .update({ vat_registered: business.key === "joinery", ...(demo ? { is_demo: true } : {}) })
+    .eq("id", workspaceId);
 
   const expenses = buildExpenses(business, today, SEED);
 

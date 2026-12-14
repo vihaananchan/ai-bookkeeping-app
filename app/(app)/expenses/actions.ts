@@ -25,8 +25,9 @@ export async function deleteExpense(id: string) {
   if (!expense) return { error: "Not found." };
 
   await supabase.storage.from("receipts").remove([expense.file_path]);
-  const { error } = await supabase.from("expenses").delete().eq("id", parsed.data);
-  if (error) return { error: "Could not delete. Try again." };
+  // Row level security skips rows the user may not change without an error, so an empty result means nothing was deleted.
+  const { data: deleted, error } = await supabase.from("expenses").delete().eq("id", parsed.data).select("id");
+  if (error || !deleted?.length) return { error: "Could not delete. Try again." };
 
   revalidatePath("/inbox");
   revalidatePath("/expenses");
@@ -129,7 +130,7 @@ export async function saveExpense(_prev: ReviewState, formData: FormData): Promi
   const status = confirming || wasConfirmed ? "confirmed" : evaluation.status;
   const categoryChanged = input.category !== current.category;
 
-  const { error } = await supabase
+  const { data: saved, error } = await supabase
     .from("expenses")
     .update({
       vendor: input.vendor || null,
@@ -146,8 +147,9 @@ export async function saveExpense(_prev: ReviewState, formData: FormData): Promi
       status,
       confirmed_at: status === "confirmed" && !wasConfirmed ? new Date().toISOString() : undefined,
     })
-    .eq("id", input.id);
-  if (error) return { error: "Could not save. Try again." };
+    .eq("id", input.id)
+    .select("id");
+  if (error || !saved?.length) return { error: "Could not save. Try again." };
 
   // A corrected category is remembered for this business.
   if (categoryChanged && input.vendor) {
@@ -172,7 +174,7 @@ export async function confirmMany(ids: string[]) {
     .in("id", parsed.data)
     .eq("status", "ready")
     .select("id");
-  if (error) return { confirmed: 0, error: "Could not confirm. Try again." };
+  if (error || (data ?? []).length === 0) return { confirmed: 0, error: "Could not confirm. Try again." };
 
   revalidatePath("/inbox");
   revalidatePath("/expenses");
@@ -184,8 +186,8 @@ export async function forgetVendor(id: string) {
   if (!parsed.success) return { error: "Not found." };
 
   const { supabase } = await getSession();
-  const { error } = await supabase.from("vendors").delete().eq("id", parsed.data);
-  if (error) return { error: "Could not remove it. Try again." };
+  const { data, error } = await supabase.from("vendors").delete().eq("id", parsed.data).select("id");
+  if (error || !data?.length) return { error: "Could not remove it. Try again." };
 
   revalidatePath("/settings");
   return {};

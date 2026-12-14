@@ -12,6 +12,11 @@ next-env.d.ts
 .DS_Store
 .vercel/
 
+# Cloudflare Workers build and local state
+.open-next
+.wrangler
+.dev.vars
+
 # accuracy test downloads and raw model output
 eval/data/
 eval/raw/

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
+import { START } from "@/lib/utils";
 
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -22,8 +23,8 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
             <Link href="/login" className={buttonVariants({ variant: "ghost", size: "sm" })}>
               Log in
             </Link>
-            <Link href="/signup" className={buttonVariants({ size: "sm" })}>
-              Start free
+            <Link href={START.href} className={buttonVariants({ size: "sm" })}>
+              {START.label}
             </Link>
           </div>
         </div>

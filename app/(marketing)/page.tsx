@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import haiku from "@/eval/results/test-haiku-sroie.json";
 import haikuCord from "@/eval/results/test-haiku-cord.json";
 import type { Summary } from "@/lib/dashboard";
+import { START } from "@/lib/utils";
 
 // Made up figures, only to show what the dashboard looks like.
 const EXAMPLE_SPEND: Summary["byCategory"] = [
@@ -43,8 +44,8 @@ export default function Home() {
             confirm.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link href="/signup" className={buttonVariants({ size: "lg" })}>
-              Start free
+            <Link href={START.href} className={buttonVariants({ size: "lg" })}>
+              {START.label}
             </Link>
             <Link href="/pricing" className={buttonVariants({ size: "lg", variant: "secondary" })}>
               See pricing
@@ -149,8 +150,8 @@ export default function Home() {
       <section className="mx-auto flex max-w-5xl flex-col items-center gap-4 px-4 py-20 text-center">
         <h2 className="text-2xl font-semibold">Try it on this month&apos;s receipts</h2>
         <p className="max-w-xl text-ink-2">Free for the first month. Then £9 a month.</p>
-        <Link href="/signup" className={buttonVariants({ size: "lg" })}>
-          Start free
+        <Link href={START.href} className={buttonVariants({ size: "lg" })}>
+          {START.label}
         </Link>
       </section>
     </>
